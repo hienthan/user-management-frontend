@@ -14,7 +14,9 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       // API base URL - can be overridden by NUXT_PUBLIC_API_BASE_URL env variable
-      apiBaseUrl: 'http://localhost:3333/api',
+      // Default uses port 13333 (the exposed backend port on host)
+      // In Docker, this will be overridden by .env.docker to use backend:3333 for SSR
+      apiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL || 'http://localhost:13333/api',
     },
   },
 
