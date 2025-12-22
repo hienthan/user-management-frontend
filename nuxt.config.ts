@@ -3,6 +3,15 @@ export default defineNuxtConfig({
   // Enable compatibility features
   compatibilityDate: '2024-04-03',
   devtools: { enabled: true },
+  
+  // SSG (Static Site Generation) mode for production
+  // This will pre-render all pages and generate static HTML files
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ['/']
+    }
+  },
 
   // Modules configuration
   modules: [
